@@ -187,3 +187,38 @@ Process:
 3. **Determinatives excluded**: Semantic classifiers not included in transliteration
 4. **Normalization**: All special characters converted to consistent Unicode
 
+## Full-TLA files used by the current stage (not in the repository)
+
+From `notebooks/05_cross_lingual` onwards, the notebooks read two files from `~/work/egypt/data/`. They are not stored here because of their size.
+
+| file | content |
+|---|---|
+| `pairs_df.csv` (~260 MB) | 101,785 lemmatised TLA sentences, all periods. Columns include `lemmas_list`, `lemma_ids_list`, `translation` (German), and passport metadata: object type, find spot, date ID `passport_date_date_date`. |
+| `aaew_ths.json` | TLA metadata thesaurus: maps date IDs to period names ("Altes Reich", "Ramses II.", "19. Dyn." …) |
+
+### Periods
+
+Date names are mapped to 12 periods: by king name for the XVIII–XXV dynasties, otherwise by the dictionary `PERIOD_TO_KINGDOM` in the diachrony notebooks. Approximate dates follow Shaw, *The Oxford History of Ancient Egypt*:
+
+| period | dynasties | years BCE | sentences |
+|---|---|---|---:|
+| Old Kingdom | III–VI | 2686–2181 | 28,918 |
+| First Intermediate Period | VII–early XI | 2181–2055 | 842 |
+| Middle Kingdom | late XI–XIII | 2055–1650 | 6,623 |
+| Second Intermediate Period | XIV–XVII | 1650–1550 | 3,424 |
+| XVIII dynasty (without Amarna) | XVIII | 1550–1295 | 15,321 |
+| Amarna | Akhenaten and successors | c. 1352–1336 | 1,076 |
+| XIX dynasty | XIX | 1295–1186 | 10,232 |
+| XX dynasty | XX | 1186–1069 | 7,001 |
+| XXI dynasty | XXI | 1069–945 | 2,020 |
+| XXII–XXV dynasties | XXII–XXV | 945–664 | 634 |
+| Late Period | XXVI–XXX | 664–332 | 4,176 |
+| Graeco-Roman | — | 332 BCE – 395 CE | 8,673 |
+
+Another 613 sentences are dated only to "New Kingdom" or "Third Intermediate Period". They are kept apart and left out of period-to-period comparisons.
+
+**Important:** a TLA date is the date of the object, that is, of the **copy** of a text, not of its composition.
+
+### Licence
+
+TLA raw data are published by the BBAW under an open licence, usually CC BY-SA 4.0 (<https://aaew.bbaw.de/daten-veroeffentlichungen>).
