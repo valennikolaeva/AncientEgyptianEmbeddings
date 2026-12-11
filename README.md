@@ -8,9 +8,6 @@ This repository holds the code, results and figures for a master's research proj
 
 **Author:** Valentina Nikolaeva · **Supervisor:** Innokenty Humonen
 
-> **Status (December 2026).** The word-sense experiments (RQ1–RQ3) are finished. The diachrony experiments (RQ4) have first results. Retrieval (RQ5) has not started yet.
-> The [year-1 results](#history-and-corrections) (word2vec vs. LaBSE on Old Kingdom texts) and the SONAR stage are kept, but some of their claims did not hold up on the larger benchmark. See [History and corrections](#history-and-corrections).
-
 ---
 
 ## Contents
@@ -160,9 +157,9 @@ The HTML pages are self-contained and work offline. GitHub Pages serves them dir
 ```
 ├── data/
 │   ├── README.md                  # sources, processing, statistics
-│   └── processed/                 # year-1 corpora (Old Kingdom) and parallel pairs
+│   └── processed/                 # corpora (Old Kingdom) and parallel pairs
 ├── notebooks/
-│   ├── 01–04_*.ipynb              # year 1: data, word2vec, WSI baseline, tokenizer + LaBSE
+│   ├── 01–04_*.ipynb              # data, word2vec, WSI baseline, tokenizer + LaBSE
 │   ├── 05_cross_lingual/          # LaBSE, SONAR, Qwen3-Embedding trained via German translations
 │   ├── 06_benchmark/              # the 459-word benchmark, sanity checks, results by word type
 │   ├── 07_mlm/                    # mBERT + MLM, triplet training, controls, seeds
@@ -221,60 +218,11 @@ Sentences per period: Old Kingdom 28,918 · FIP 842 · Middle Kingdom 6,623 · S
 
 ---
 
-## Running the notebooks
-
-- **Hardware.** The experiments ran on A100 80 GB GPUs. Most notebooks have a cell near the top that selects the GPU (`GPU_ID`).
-- **Environment.** Python 3.11, `torch` 2.9, `transformers` 4.57, plus `scikit-learn`, `scipy`, `pandas`, `matplotlib`, `tqdm`.
-  - Some notebooks also need `peft` (Qwen), `sentence-transformers` (LaBSE), `sonar-space` with `fairseq2` (SONAR), `gensim` (word2vec) or `umap-learn` (maps).
-  - The first cell lists any missing packages.
-- **Folder layout.** The notebooks expect this working folder:
-  ```
-  ~/work/egypt/
-  ├── data/        # pairs_df.csv, aaew_ths.json
-  └── outputs/     # models and results are written here (mlm/, check/, map/, diachrony_v3/ …)
-  ```
-  Most notebooks find it automatically. If one cannot find `data/`, run `%cd ~/work/egypt` in the first cell.
-- **Order.** Later notebooks load models trained by earlier ones:
-  - `MLM_BERT_egyptian` → `MLM_triplet*`;
-  - `BERT_scratch` → `BERT_scratch_*`;
-  - any trained model → `compare_models`, `diachrony_*`, maps.
-- **Caching.** Every long step caches its result, so a notebook can be re-run after an interruption.
-
----
-
-## History and corrections
-
-The project went through three stages. Later stages re-checked earlier claims on a larger and stricter benchmark.
-
-1. **Year 1 (January 2026): word2vec vs. LaBSE on Old Kingdom texts.** LaBSE fine-tuned on Egyptian–German pairs reached Recall@1 71.3 % / Recall@5 90.3 % for finding the right German translation. Its word-sense results were measured on only a handful of words.
-   - On the 459-word benchmark, the same kind of model (LaBSE contrastive) is at the level of TF-IDF (AUC 0.595 vs 0.594) and below word2vec.
-   - `check_wsi` reproduces the year-1 numbers and checks how much of them came from spelling variants rather than context.
-2. **SONAR stage (February–March 2026): cross-lingual transfer with SONAR and Qwen** ([`project_description.md`](project_description.md)).
-   - The curriculum triplets do help SONAR (AUC 0.567 → 0.620 on unseen words), but they do not beat word2vec.
-   - **The claim "cosine between *nswt* and *pr-ꜥꜣ* is > 0.94 in every period" is not informative.** Base SONAR, which has never seen Egyptian, gives 0.999 for the same comparison. Average sentence vectors in this space are almost identical for any pair of words. The trajectory analysis above replaces it.
-3. **Current stage (2026): masked language models, BERT from scratch, diachrony, maps.**
-
----
-
 ## Limitations
 
 - **Sense labels are TLA lemma IDs.** They mark dictionary entries, not every shade of meaning. Some "senses" are separate words that happen to be spelled the same.
 - **Dates belong to the copy of a text, not to its composition.** Text genre changes together with period. The diachrony notebooks control for genre, but cannot remove it completely.
 - **Some periods are small:** FIP 842, Amarna 1,076, XXII–XXV 634 sentences. Results for them are less reliable.
-- **Pre-training is seed-dependent.** The scratch BERT has two pre-training seeds. The triplet runs on top of it have one seed.
-- **mBERT's learning rate was not tuned.** The scratch model's was. The comparison is therefore slightly in favour of the scratch model.
-
-## Next steps
-
-- **RQ5:** semantic search over TLA ("find passages that mean the same thing").
-- **Close the open questions in RQ3:**
-  - tune the learning rate for mBERT + triplets;
-  - try a learning rate above 2e-4 for the scratch model;
-  - run more seeds for the triplet runs.
-- **RQ4:**
-  - a summary table per model;
-  - *pr-ꜥꜣ* trajectories that include the title lemmas;
-  - more permutations for the *wꜥ* test.
 
 ---
 
