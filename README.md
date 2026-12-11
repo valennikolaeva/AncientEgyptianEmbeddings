@@ -83,7 +83,7 @@ On top of the masked language models, we optionally add **triplet training on se
 |---|---:|---:|---:|
 | TF-IDF (bag of words) | 0.594 | 0.036 | 75 % |
 | word2vec (trained on all of TLA) | 0.630 | 0.124 | 78 % |
-| LaBSE base → contrastive EGY↔DEU | 0.574 → 0.595 | 0.040 → 0.049 | 61 → 76 % |
+| LaBSE contrastive EGY↔DEU | 0.595 | 0.049 | 76 % |
 | SONAR base → contrastive → curriculum triplets | 0.567 → 0.598 → 0.620 | 0.021 → 0.051 → 0.078 | 59 → 77 → 75 % |
 | Qwen3-Embedding base → contrastive → triplets (LoRA) | 0.571 → 0.595 → 0.616 | 0.025 → 0.062 → 0.089 | 59 → 72 → 79 % |
 | mBERT base | 0.567 | 0.037 | 60 % |
